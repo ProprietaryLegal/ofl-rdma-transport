@@ -2,7 +2,7 @@
 
 > **Retired.** This is a part of a build that is no longer run, kept as a record of the method; for two DGX Sparks use [DGX 2X AmPLIfy](https://github.com/ProprietaryLegal/DGX-2X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-2xDGX-Spark-TP2).
 
-A small C API places response bytes into caller-owned host buffers over RDMA RC or TCP. It carries remote Engram lookups and drafter requests in a system with two DGX Spark (GB10) nodes and an x86 offload host with RTX 3090s. Python bindings, a discovery probe and correctness tests are included.
+A small C API places response bytes into caller-owned host buffers over RDMA RC or TCP. It carried Engram lookups and drafter requests between two DGX Spark (GB10) nodes and an x86 offload host with RTX 3090s. Python bindings, a discovery probe and correctness tests are included.
 
 **Hugging Face:** [Card and files](https://huggingface.co/ProprietaryLegal/ofl-rdma-transport) · **DGX sPLIce:** [GitHub](https://github.com/ProprietaryLegal/DGX-sPLIce-DeepSeek-V4.1-Flash-2xDGX-Spark-2xRTX3090-drafter-x86-offload) · **Collection:** [All entries](https://huggingface.co/collections/ProprietaryLegal/deepseek-v41-flash-on-2x-dgx-spark-x86-offload-6adab604a517b426ded3916e)
 
@@ -12,16 +12,12 @@ A small C API places response bytes into caller-owned host buffers over RDMA RC 
 
 <!-- pli:blurb:end -->
 
-<!-- pli:update:2026-10-27:start -->
-
-**Update 2026-10-27:** the full DSV41 source is now public — [dsv41-offload](https://github.com/ProprietaryLegal/dsv41-offload) (every component; `production`, `main` and per-experiment `lane/*` branches), with focused repos for the [measurement harness](https://github.com/ProprietaryLegal/dsv41-window-harness) and [sampled drafting](https://github.com/ProprietaryLegal/dsv41-sampled-drafting). Status and lessons: [2026-10-27 post](https://github.com/ProprietaryLegal/pli-labs/blob/main/research/dgx-spark-offload/2026-10-27-status-and-code.md).
-
-<!-- pli:update:2026-10-27:end -->
-
+The [October 27 source archive](https://github.com/ProprietaryLegal/dsv41-offload) includes the production snapshot and experiment branches.
+See the [measurement harness](https://github.com/ProprietaryLegal/dsv41-window-harness), [sampled drafting](https://github.com/ProprietaryLegal/dsv41-sampled-drafting) and [October 27 project report](https://github.com/ProprietaryLegal/pli-labs/blob/main/research/dgx-spark-offload/2026-10-27-status-and-code.md).
 
 ## Status
 
-2026-10-23 — production: TCP and RDMA are verified on the tested direct links, and ofl has carried the production offloads since 2026-10-22; this is a specialized transport, with no general-network security qualification.
+The transport entered service on October 22, 2026. Tests covered TCP and RDMA on the direct links below. The protocol has no peer authentication or encryption.
 
 ## What it is
 
@@ -47,7 +43,7 @@ Do not expose it to untrusted networks. It provides no encryption or authenticat
 
 ## Requirements
 
-- Linux on x86 or aarch64, a C++ compiler, pthreads and libibverbs development/runtime packages. Python bindings use ctypes.
+- Linux on x86 or aarch64, C and C++ compilers, pthreads and libibverbs development/runtime packages. Python bindings use ctypes.
 - RoCE-capable NICs and a configured IPv4 direct link for RDMA. The library discovers the matching RoCE v2 GID from the bound local address and rejects mismatched overrides.
 - Host memory with a lifetime covering all in-flight writes, sufficient memory-lock allowance, and negotiated request/response capacities.
 - Tested hardware: ConnectX-7 on DGX Spark and ConnectX-5 Ex on x86, 40 Gb/s DAC links; Ethernet MTU 9000, active verbs MTU 4096. The path uses the smaller active verbs MTU.
@@ -155,7 +151,7 @@ OFL_LIB="$PWD/code/transport/libofl.so" \
   python code/transport/test_ofl.py --ip LOCAL_DIRECT_IP --port 18601
 ```
 
-The independent review recorded 26/26 checks passing, including no late data after timeout and stable payload-buffer addresses across reconnect. The script exits zero when all checks pass and nonzero otherwise. No NIC tests or service actions were run for this documentation update.
+The independent review recorded 26/26 checks passing, including no late data after timeout and stable payload-buffer addresses across reconnect. The script exits zero when all checks pass and nonzero otherwise.
 
 ## Credits and licences
 
