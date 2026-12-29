@@ -1,10 +1,12 @@
 # DeepSeek-V4.1-Flash on DGX Spark / GB10 and x86: ofl RDMA request/response transport
 
-> **Retired.** This is a part of a build that is no longer run, kept as a record of the method; for two DGX Sparks use [DGX 2X AmPLIfy](https://github.com/ProprietaryLegal/DGX-2X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-2xDGX-Spark-TP2).
+> **Retired.** PLI Labs retired DGX sPLIce for DeepSeek-V4.1-Flash-1017 on November 5, 2026. For DeepSeek-V4.1-Flash-1214 on two DGX Sparks, see [DGX Megaspeed Honeypot](https://github.com/ProprietaryLegal/DGX-MegaSpeed-Honeypot-DeepSeek-V4.1-Flash-1214-EXL3-2xDGX-Spark-TP2) ([weights](https://huggingface.co/ProprietaryLegal/DGX-MegaSpeed-Honeypot-DeepSeek-V4.1-Flash-1214-EXL3-2xDGX-Spark-TP2)).
 
 A small C API places response bytes into caller-owned host buffers over RDMA RC or TCP. It carried Engram lookups and drafter requests between two DGX Spark (GB10) nodes and an x86 offload host with RTX 3090s. Python bindings, a discovery probe and correctness tests are included.
 
-**Hugging Face:** [Card and files](https://huggingface.co/ProprietaryLegal/ofl-rdma-transport) · **DGX sPLIce:** [GitHub](https://github.com/ProprietaryLegal/DGX-sPLIce-DeepSeek-V4.1-Flash-2xDGX-Spark-2xRTX3090-drafter-x86-offload) · **Collection:** [All entries](https://huggingface.co/collections/ProprietaryLegal/deepseek-v41-flash-on-2x-dgx-spark-x86-offload-6adab604a517b426ded3916e)
+**Hugging Face:** [Card and files](https://huggingface.co/ProprietaryLegal/ofl-rdma-transport) · **DGX sPLIce:** [GitHub](https://github.com/ProprietaryLegal/DGX-sPLIce-DeepSeek-V4.1-Flash-2xDGX-Spark-2xRTX3090-drafter-x86-offload) · **Collection:** [All entries](https://huggingface.co/collections/ProprietaryLegal/deepseek-v41-flash-on-two-dgx-sparks)
+
+The library builds on its own. The [Engram server](https://github.com/ProprietaryLegal/dsv41-remote-engram-rdma) and [drafter](https://github.com/ProprietaryLegal/dsv41-remote-dspark-drafter-3090) are separate applications. Use private links only.
 
 <!-- pli:blurb:start -->
 
@@ -115,7 +117,7 @@ export PYTHONPATH="$PWD/code/transport"
 python -c 'import ofl; print(ofl.OP_ECHO)'
 ```
 
-The protocol guide contains deployment-specific example addresses; replace them with your own. It also retains older test-count wording; the reviewed count below is newer.
+The protocol guide contains deployment-specific example addresses. Replace them with your own. It also retains older test-count wording; the reviewed count below is newer.
 
 ## Rollback
 
@@ -171,9 +173,9 @@ PLI Labs code is Apache-2.0. There are no vendored third-party files or upstream
 | DGX sPLIce (full stack) | [Source](https://github.com/ProprietaryLegal/DGX-sPLIce-DeepSeek-V4.1-Flash-2xDGX-Spark-2xRTX3090-drafter-x86-offload) | [Card](https://huggingface.co/ProprietaryLegal/DeepSeek-V4.1-Flash-2xDGX-Spark-x86-offload) |
 | Offload findings | [Source](https://github.com/ProprietaryLegal/dsv41-spark-offload-findings) | [Card](https://huggingface.co/ProprietaryLegal/dsv41-spark-offload-findings) |
 
-Upstream forks: [HeNryous lineage](https://github.com/ProprietaryLegal/deepseek-v41-1017-dgx-spark) · [sudoingX lineage](https://github.com/ProprietaryLegal/dgx-spark-deepseek-v41).
+Upstream forks: [HeNryous lineage](https://github.com/ProprietaryLegal/deepseek-v41-1017-dgx-spark/tree/pli/dgx-spark-offload) · [sudoingX lineage](https://github.com/ProprietaryLegal/dgx-spark-deepseek-v41).
 
-[Collection](https://huggingface.co/collections/ProprietaryLegal/deepseek-v41-flash-on-2x-dgx-spark-x86-offload-6adab604a517b426ded3916e) · [Hub](https://github.com/ProprietaryLegal/pli-labs/tree/main/research/dgx-spark-offload).
+[Collection](https://huggingface.co/collections/ProprietaryLegal/deepseek-v41-flash-on-two-dgx-sparks) · [Hub](https://github.com/ProprietaryLegal/pli-labs/tree/main/research/dgx-spark-offload).
 
 <!-- pli:footer:start -->
 
